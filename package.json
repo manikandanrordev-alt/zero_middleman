@@ -1,0 +1,19 @@
+{
+  "name": "zero_middleman",
+  "version": "1.0.0",
+  "description": "ZERO — multi-vendor hyperlocal marketplace with realistic real-time price negotiation and grounded advisory AI pricing",
+  "main": "index.js",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview",
+    "audit": "npm audit",
+    "prepare": "husky install"
+  },
+  "keywords": ["marketplace", "negotiation", "MERN", "government", "dpdp"],
+  "author": "Zero Engineering Team",
+  "license": "MIT"
+}
