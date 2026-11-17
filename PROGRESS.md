@@ -6,43 +6,40 @@ blockers, and next approved step. Updated after each verified step.
 
 --------------------------------------------------------------------------------
 Milestone 1 — Foundation, Design System, and Reusable UI
-  Step 4 — Authentication Screens & 6-Box OTP Verification
+  Step 5 — Seller Dashboard & Analytics Visualizations
 
   Status: COMPLETED (Verified)
 
   Completed (verified):
-    - OtpInput.jsx + OtpInput.css: Created government-grade accessible 6-box OTP component featuring numeric inputMode, auto-advance on keystroke, backspace previous-box navigation, clipboard paste support, active/filled/error states, and reduced-motion compliant error shake.
-    - AuthModal.jsx + AuthModal.css: Elite glassmorphic authentication dialog featuring:
-        * Seamless animated tab toggle between Login ("Sign In") and Registration.
-        * Identifier toggle allowing phone (+91) or email address credentials.
-        * Role selector cards (Buyer Account vs Registered Seller Storefront) with dynamic shop name field for sellers.
-        * DPDP Act 2023 compliance checkboxes: mandatory 18+ legal adult eligibility declaration and data minimization consent.
-        * Two-step authentication flow: Credentials submission -> 6-box OTP entry with 60-second cooldown timer -> Identity confirmation success screen.
-    - Integrated AuthModal into StorefrontHeader ("Log In", "Join Marketplace") and ProductCard ("Start Bargaining" CTA).
-    - Unit test suite at src/__tests__/auth.test.jsx covering 6-box rendering, 18+ eligibility requirement enforcement, role selection, and identifier switching.
+    - Installed recharts dependency.
+    - SellerDashboard.jsx + SellerDashboard.css: Elite vendor analytics console featuring:
+        * 4 required KPI cards: Total Inquiries, Acceptance Rate, Products Listed, and Negotiated Value (strictly titled "Settled Volume (Non-Revenue)", zero mention of "Revenue").
+        * 3 Recharts specimen visualizations: 7-day Area trend for settled volume, Top 5 Product inquiries Bar chart, and Inquiry outcomes Donut/Pie chart.
+        * Clear disclaimers: "Sample data — live data in Milestone 3".
+        * Interactive view states: Active Live Preview, Empty State ("No inquiries yet. Share your products to get started."), and Error State ("Unable to load vendor analytics").
+    - App.jsx wiring: Mounted under Seller Console Overview & Settlement Analytics tabs.
+    - Unit test suite at src/__tests__/sellerDashboard.test.jsx (3 tests passing: KPI cards rendering with non-revenue naming, chart disclaimers, empty state).
+    - Responsive perfection: No horizontal scroll across mobile, tablet, and desktop; collapsible off-canvas mobile drawer with smooth backdrop.
 
   Not executed (separate from passed):
-    - Seller dashboard KPI cards and Recharts analytics (M1-S5).
-    - Bargaining chat UI with offer cards (M1-S6).
+    - Bargaining chat UI with offer cards, counter-offer controls, and AI estimate chip (M1-S6).
     - Standalone shop detail page (M1-S7).
-    - Real SMS gateway OTP delivery & MongoDB token persistence (Milestone 2 scope).
+    - Backend API endpoints and MongoDB analytics aggregation (Milestone 3 scope).
 
   Verification (commands run and real results):
-    - npm run lint: PASS (0 errors, 0 warnings).
-    - npm test: PASS (4 test files, 16/16 tests passed).
-    - npm run build: PASS (Production bundle created in 215ms).
-    - npm run audit:security: PASS (0 vulnerabilities).
+    - npm test: PASS (5 test files, 19/19 tests passed).
+    - npm run build: PASS (Production bundle created in 421ms).
 
   Security:
-    - No real credentials or tokens transmitted or stored.
-    - DPDP Act 18+ declaration strictly enforced before registration can proceed.
-    - All inputs use proper HTML5 types, autocomplete attributes, and ARIA accessibility labels.
+    - Pure presentation UI with fixture data; no private floor price or backend state exposed.
+    - DPDP Act & Indian Contract Act compliance disclaimers maintained.
+    - Non-revenue terminology strictly enforced across all cards and metrics.
 
   Known issues:
-    - OTP verification in M1 operates in demonstration mode (accepts any 6 digits e.g. 123456); live HMAC-SHA256 peppered OTP verification is wired in Milestone 2.
+    - Recharts bundle size advisory in Vite output (~735 kB total chunk); will be code-split dynamically in Milestone 4 optimization.
 
   Documentation and Git:
-    - Updated PROGRESS.md with M1-S4 verified status.
+    - Updated PROGRESS.md with M1-S5 verified status.
 
   Next step:
-    - Milestone 1 Step 5: Seller dashboard (KPI cards: Total Inquiries, Acceptance Rate, Products Listed, Negotiated Value; Recharts specimens: inquiry outcomes, top-5 product visits, 7-day trend).
+    - Milestone 1 Step 6: Bargaining Chat UI (message bubbles, product context header, OfferCard with price/quantity/deadline, accept/reject/counter/withdraw controls, illustrative AI estimate chip).

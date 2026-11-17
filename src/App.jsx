@@ -10,6 +10,7 @@ import SellerLayout from './layouts/SellerLayout'
 import ProductCard from './components/ProductCard'
 import ShopCard from './components/ShopCard'
 import AuthModal from './components/AuthModal'
+import SellerDashboard from './components/SellerDashboard'
 import './styles/FilterBar.css'
 import { DEMO_PRODUCTS, DEMO_SHOPS } from './fixtures/marketplace'
 
@@ -359,28 +360,36 @@ export default function App() {
           onSelectTab={setActiveTab}
           onOpenAuth={handleOpenAuth}
         >
-          {/* Seller Workspace view */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-3xl)', margin: 0 }}>
-              Vendor Console — {activeTab.toUpperCase()}
-            </h1>
-            <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>
-              Multi-vendor dashboard. Seller-scoped inventory and private floor configurations.
-            </p>
+          {activeTab === 'overview' || activeTab === 'analytics' ? (
+            <SellerDashboard />
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+                <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-3xl)', margin: 0 }}>
+                  Vendor Workspace: {activeTab.toUpperCase()}
+                </h1>
+                <span className="dashboard-specimen-pill" style={{ background: 'var(--color-secondary)', color: '#000' }}>
+                  Demo Specimen
+                </span>
+              </div>
+              <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>
+                Catalog manager and private floor settings for registered vendors.
+              </p>
 
-            <div
-              style={{
-                marginTop: 'var(--space-6)',
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-                gap: 'var(--space-6)',
-              }}
-            >
-              {DEMO_PRODUCTS.slice(0, 2).map(product => (
-                <ProductCard key={product.id} product={product} />
-              ))}
+              <div
+                style={{
+                  marginTop: 'var(--space-6)',
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+                  gap: 'var(--space-6)',
+                }}
+              >
+                {DEMO_PRODUCTS.slice(0, 2).map(product => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </SellerLayout>
       )}
       {/* Auth Modal Component */}

@@ -76,7 +76,7 @@ describe('Milestone 1 Step 2 Shared Layouts and Components', () => {
 
     const sellerBtn = screen.getByRole('button', { name: /seller console/i })
     fireEvent.click(sellerBtn)
-    expect(screen.getByText(/vendor console — OVERVIEW/i)).toBeDefined()
+    expect(screen.getByText(/vendor performance & settlement console/i)).toBeDefined()
 
     const buyerBtn = screen.getByRole('button', { name: /buyer storefront/i })
     fireEvent.click(buyerBtn)
