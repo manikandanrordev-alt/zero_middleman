@@ -1,20 +1,21 @@
 /**
- * StorefrontHeader.jsx — Accessible header with search, theme toggle, and auth placeholders
+ * StorefrontHeader.jsx — Elite glassmorphic header
  */
 import '../styles/StorefrontHeader.css'
 
 export default function StorefrontHeader({ theme, onToggleTheme }) {
   return (
     <header className="storefront-header" role="banner">
-      <div className="storefront-header-inner">
-        <div className="brand-section">
-          <a href="/" className="brand-title" aria-label="Zero Marketplace Home">
-            Zero
-          </a>
-          <span className="brand-badge" aria-label="Government pilot environment">
-            Hyperlocal
-          </span>
-        </div>
+      <div className="container-prime storefront-header-inner">
+        <a href="/" className="brand-section" aria-label="Zero Marketplace — Home">
+          <div className="brand-logo-mark" aria-hidden="true">
+            Z
+          </div>
+          <div className="brand-text-group">
+            <span className="brand-title">Zero</span>
+            <span className="brand-badge">Hyperlocal Exchange</span>
+          </div>
+        </a>
 
         <form
           className="header-search"
@@ -23,16 +24,22 @@ export default function StorefrontHeader({ theme, onToggleTheme }) {
             e.preventDefault()
           }}
         >
-          <label htmlFor="storefront-search" className="visually-hidden">
-            Search products, shops, or local categories
-          </label>
-          <input
-            id="storefront-search"
-            type="search"
-            className="search-input"
-            placeholder="Search products, shops, or categories..."
-            autoComplete="off"
-          />
+          <div className="search-input-wrapper">
+            <span className="search-icon-left" aria-hidden="true">
+              🔍
+            </span>
+            <label htmlFor="storefront-search" className="visually-hidden">
+              Search local products, shops, or farm items
+            </label>
+            <input
+              id="storefront-search"
+              type="search"
+              className="search-input"
+              placeholder="Search farm produce, textiles, crafts..."
+              autoComplete="off"
+            />
+            <span className="search-shortcut-hint">⌘K</span>
+          </div>
         </form>
 
         <div className="header-actions">
@@ -42,13 +49,14 @@ export default function StorefrontHeader({ theme, onToggleTheme }) {
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
           >
-            {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+            <span>{theme === 'light' ? '🌙' : '☀️'}</span>
+            <span>{theme === 'light' ? 'Dark' : 'Light'}</span>
           </button>
 
           <button
             type="button"
             className="btn-auth btn-auth-secondary"
-            onClick={() => alert('Log In action placeholder — Milestone 2 will connect real auth')}
+            onClick={() => alert('Log In modal placeholder (Milestone 2)')}
           >
             Log In
           </button>
@@ -56,9 +64,9 @@ export default function StorefrontHeader({ theme, onToggleTheme }) {
           <button
             type="button"
             className="btn-auth btn-auth-primary"
-            onClick={() => alert('Register action placeholder — Milestone 2 will connect real auth')}
+            onClick={() => alert('Register modal placeholder (Milestone 2)')}
           >
-            Register
+            Join Marketplace
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 /**
  * Layouts and Shared Components Test Suite
+ * Updated to verify prime editorial microcopy and accessible attributes.
  */
 import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
@@ -30,7 +31,7 @@ describe('Milestone 1 Step 2 Shared Layouts and Components', () => {
     )
     expect(screen.getByRole('banner')).toBeDefined()
     expect(screen.getByRole('search')).toBeDefined()
-    expect(screen.getByPlaceholderText(/search products/i)).toBeDefined()
+    expect(screen.getByPlaceholderText(/search farm produce/i)).toBeDefined()
 
     const themeBtn = screen.getByRole('button', { name: /switch to dark theme/i })
     expect(themeBtn).toBeDefined()
@@ -42,8 +43,8 @@ describe('Milestone 1 Step 2 Shared Layouts and Components', () => {
     render(<BuyerNav activeTab="browse" />)
     const nav = screen.getByRole('navigation', { name: /buyer primary navigation/i })
     expect(nav).toBeDefined()
-    expect(screen.getByRole('button', { name: /browse products/i })).toBeDefined()
-    expect(screen.getByText(/negotiation chats/i)).toBeDefined()
+    expect(screen.getByRole('button', { name: /explore marketplace/i })).toBeDefined()
+    expect(screen.getByText(/live bargaining/i)).toBeDefined()
     expect(screen.getByText(/demo \/ m3/i)).toBeDefined()
   })
 
@@ -52,9 +53,9 @@ describe('Milestone 1 Step 2 Shared Layouts and Components', () => {
     const sidebar = screen.getByRole('complementary', { name: /seller management navigation/i })
     expect(sidebar).toBeDefined()
 
-    const items = ['Overview', 'Products', 'Shop Profile', 'Chats', 'Analytics']
-    items.forEach(item => {
-      expect(screen.getByRole('button', { name: item })).toBeDefined()
+    const items = [/overview/i, /inventory/i, /shop identity/i, /negotiations/i, /settlement/i]
+    items.forEach(regex => {
+      expect(screen.getByRole('button', { name: regex })).toBeDefined()
     })
   })
 
@@ -63,21 +64,21 @@ describe('Milestone 1 Step 2 Shared Layouts and Components', () => {
     const footer = screen.getByRole('contentinfo')
     expect(footer).toBeDefined()
     expect(screen.getByRole('button', { name: /privacy policy/i })).toBeDefined()
-    expect(screen.getByRole('button', { name: /terms of use/i })).toBeDefined()
-    expect(screen.getByRole('button', { name: /grievance officer/i })).toBeDefined()
+    expect(screen.getByRole('button', { name: /terms of public use/i })).toBeDefined()
+    expect(screen.getByRole('button', { name: /grievance redressal/i })).toBeDefined()
     expect(screen.getByRole('note')).toBeDefined()
   })
 
   it('allows switching between Storefront and Seller perspectives in App view', () => {
     render(<App />)
-    expect(screen.getByText(/hyperlocal storefront/i)).toBeDefined()
+    expect(screen.getByText(/negotiate directly with local producers/i)).toBeDefined()
 
-    const sellerBtn = screen.getByRole('button', { name: /seller portal/i })
+    const sellerBtn = screen.getByRole('button', { name: /seller management/i })
     fireEvent.click(sellerBtn)
-    expect(screen.getByText(/seller workspace: OVERVIEW/i)).toBeDefined()
+    expect(screen.getByText(/seller portal: OVERVIEW/i)).toBeDefined()
 
-    const buyerBtn = screen.getByRole('button', { name: /buyer storefront/i })
+    const buyerBtn = screen.getByRole('button', { name: /buyer marketplace/i })
     fireEvent.click(buyerBtn)
-    expect(screen.getByText(/hyperlocal storefront/i)).toBeDefined()
+    expect(screen.getByText(/negotiate directly with local producers/i)).toBeDefined()
   })
 })

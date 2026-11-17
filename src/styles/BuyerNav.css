@@ -1,49 +1,99 @@
 .buyer-nav {
-  background-color: var(--color-surface);
+  background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  padding: var(--space-2) var(--space-6);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: all var(--transition-normal);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.buyer-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.buyer-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
 }
 
 .buyer-nav-list {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
-  max-width: var(--max-width-body);
-  margin: 0 auto;
+  gap: var(--space-1);
   list-style: none;
-  padding: 0;
+  padding: var(--space-1) 0;
+  margin: 0;
+  white-space: nowrap;
 }
 
-.buyer-nav-link {
+@media (min-width: 640px) {
+  .buyer-nav-list {
+    gap: var(--space-3);
+  }
+}
+
+.buyer-nav-btn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   color: var(--color-text-secondary);
-  text-decoration: none;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  padding: var(--space-2) var(--space-1);
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  position: relative;
 }
 
-.buyer-nav-link:hover,
-.buyer-nav-link:focus-visible {
+.buyer-nav-btn:hover {
   color: var(--color-text-primary);
+  background: var(--color-bg-subtle);
 }
 
-.buyer-nav-link.active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
+.buyer-nav-btn.active {
+  color: var(--color-primary-text-on);
+  background: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 2px 8px var(--color-primary-tint);
 }
 
 .chat-placeholder-badge {
-  font-size: var(--font-size-xs);
-  padding: 0.125rem 0.5rem;
+  font-size: var(--font-size-2xs);
+  padding: 2px 7px;
   border-radius: var(--radius-full);
-  background-color: var(--color-bg-subtle);
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.buyer-nav-btn:not(.active) .chat-placeholder-badge {
+  background: var(--color-bg-subtle);
   color: var(--color-accent-text);
-  border: 1px dashed var(--color-border);
+  border: 1px solid var(--color-border);
+}
+
+/* Hyperlocal radius pill */
+.hyperlocal-location-pill {
+  display: none;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .hyperlocal-location-pill {
+    display: inline-flex;
+  }
 }

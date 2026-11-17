@@ -1,5 +1,5 @@
 /**
- * StorefrontLayout.jsx — Buyer-facing public marketplace layout
+ * StorefrontLayout.jsx — Prime Buyer Layout
  */
 import SkipLink from '../components/SkipLink'
 import StorefrontHeader from '../components/StorefrontHeader'
@@ -14,14 +14,12 @@ export default function StorefrontLayout({
   onSelectTab,
 }) {
   return (
-    <div className="layout-storefront" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <SkipLink targetId="storefront-main" />
       <StorefrontHeader theme={theme} onToggleTheme={onToggleTheme} />
       <BuyerNav activeTab={activeTab} onSelectTab={onSelectTab} />
-      <main id="storefront-main" tabIndex="-1" style={{ flex: 1, padding: 'var(--space-6) 0' }}>
-        <div style={{ maxWidth: 'var(--max-width-body)', margin: '0 auto', padding: '0 var(--space-6)' }}>
-          {children}
-        </div>
+      <main id="storefront-main" tabIndex="-1" style={{ flex: 1, padding: 'var(--space-8) 0' }}>
+        <div className="container-prime">{children}</div>
       </main>
       <Footer />
     </div>
