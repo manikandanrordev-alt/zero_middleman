@@ -19,13 +19,23 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-2xl);
   box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  overflow: hidden;
   position: relative;
   display: flex;
   flex-direction: column;
   animation: authScaleIn var(--transition-normal);
   max-height: 90vh;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.auth-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.auth-modal::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
 }
 
 @keyframes authFadeIn {
@@ -91,7 +101,7 @@
   line-height: var(--line-height-normal);
 }
 
-/* Tabs: Clear active text contrast and crisp borders */
+/* Tabs */
 .auth-mode-tabs {
   display: flex;
   background: var(--color-bg-subtle);
@@ -139,7 +149,7 @@
   gap: var(--space-4);
 }
 
-/* Role Selector Grid */
+/* Role Selector Grid: Crisp contrast, clear padding, distinct active states */
 .role-selector-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -148,26 +158,30 @@
 }
 
 .role-card {
-  padding: var(--space-3-5);
+  padding: var(--space-4);
   border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-elevated);
   text-align: left;
   cursor: pointer;
   transition: all var(--transition-fast);
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-1-5);
+  box-shadow: var(--shadow-xs);
 }
 
-.role-card:hover {
+.role-card:hover:not(.selected) {
   border-color: var(--color-border-hover);
-  background: var(--color-surface-elevated);
+  background: var(--color-surface-interactive);
+  transform: translateY(-1px);
 }
 
 .role-card.selected {
   border-color: var(--color-primary);
-  background: var(--color-primary-tint);
+  background: var(--color-surface-interactive);
+  box-shadow: 0 0 0 1px var(--color-primary), 0 4px 14px var(--color-primary-tint);
+  transform: translateY(-1px);
 }
 
 .role-card-title {
@@ -176,13 +190,17 @@
   color: var(--color-text-primary);
   display: flex;
   align-items: center;
-  gap: var(--space-1-5);
+  gap: var(--space-2);
 }
 
 .role-card-desc {
   font-size: var(--font-size-2xs);
   color: var(--color-text-secondary);
   line-height: var(--line-height-normal);
+}
+
+.role-card.selected .role-card-desc {
+  color: var(--color-text-primary);
 }
 
 /* Form inputs: High contrast, prominent border, clear placeholders */
@@ -248,7 +266,7 @@
   cursor: pointer;
 }
 
-/* Primary Action Button: Vibrant, crisp, perfectly readable */
+/* Primary Action Button: Vibrant, crisp, readable */
 .btn-auth-submit {
   width: 100%;
   padding: 0.9rem var(--space-4);

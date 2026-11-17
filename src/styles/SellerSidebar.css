@@ -12,9 +12,10 @@
 .seller-sidebar-card {
   margin: 0 var(--space-4) var(--space-4) var(--space-4);
   padding: var(--space-4);
-  background: var(--color-bg-subtle);
+  background: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
 }
 
 .seller-status-chip {
@@ -26,7 +27,7 @@
   text-transform: uppercase;
   color: var(--color-success-text);
   background: var(--color-success-bg);
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: var(--radius-full);
   margin-bottom: var(--space-2);
 }
@@ -48,7 +49,7 @@
 
 .seller-shop-geo {
   font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin: var(--space-1) 0 0 0;
 }
 
@@ -66,26 +67,29 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) var(--space-3-5);
+  padding: var(--space-3) var(--space-4);
   background: transparent;
-  border-radius: var(--radius-md);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-lg);
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   transition: all var(--transition-fast);
+  cursor: pointer;
 }
 
-.seller-nav-btn:hover {
-  background: var(--color-bg-subtle);
+.seller-nav-btn:hover:not(.active) {
+  background: var(--color-surface-elevated);
   color: var(--color-text-primary);
   transform: translateX(2px);
 }
 
 .seller-nav-btn.active {
-  background: var(--color-primary-tint);
-  color: var(--color-primary);
-  font-weight: var(--font-weight-semibold);
-  box-shadow: inset 3px 0 0 var(--color-primary);
+  background: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+  border-color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+  box-shadow: 0 2px 10px var(--color-primary-tint);
 }
 
 .seller-sidebar-footer {
@@ -95,10 +99,10 @@
 }
 
 .seller-quota-card {
-  padding: var(--space-3);
+  padding: var(--space-3-5);
   background: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
 }
