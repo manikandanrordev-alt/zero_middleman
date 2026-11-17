@@ -2,6 +2,7 @@
  * Layouts and Shared Components Test Suite
  * Updated to verify prime editorial microcopy and accessible attributes.
  */
+import '../i18n'
 import { describe, it, expect } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import App from '../App'
@@ -71,14 +72,14 @@ describe('Milestone 1 Step 2 Shared Layouts and Components', () => {
 
   it('allows switching between Storefront and Seller perspectives in App view', () => {
     render(<App />)
-    expect(screen.getByText(/negotiate directly with local producers/i)).toBeDefined()
+    expect(screen.getByText(/direct hyperlocal negotiation/i)).toBeDefined()
 
     const sellerBtn = screen.getByRole('button', { name: /seller management/i })
     fireEvent.click(sellerBtn)
-    expect(screen.getByText(/seller portal: OVERVIEW/i)).toBeDefined()
+    expect(screen.getByText(/vendor console — OVERVIEW/i)).toBeDefined()
 
     const buyerBtn = screen.getByRole('button', { name: /buyer marketplace/i })
     fireEvent.click(buyerBtn)
-    expect(screen.getByText(/negotiate directly with local producers/i)).toBeDefined()
+    expect(screen.getByText(/direct hyperlocal negotiation/i)).toBeDefined()
   })
 })

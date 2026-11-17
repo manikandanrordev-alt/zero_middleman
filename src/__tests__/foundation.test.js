@@ -10,11 +10,11 @@ describe('Foundation', () => {
   })
 
   it('i18n English locale has required keys', async () => {
-    const en = await import('../i18n/locales/en.json')
+    const enModule = await import('../i18n/locales/en.json')
+    const en = enModule.default || enModule
     expect(en.app).toBeDefined()
     expect(en.app.name).toBe('Zero')
     expect(en.nav).toBeDefined()
-    expect(en.common).toBeDefined()
-    expect(en.common.demoData).toContain('Demo data')
+    expect(en.listings).toBeDefined()
   })
 })

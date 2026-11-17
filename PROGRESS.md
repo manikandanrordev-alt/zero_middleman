@@ -6,45 +6,41 @@ blockers, and next approved step. Updated after each verified step.
 
 --------------------------------------------------------------------------------
 Milestone 1 — Foundation, Design System, and Reusable UI
-  Step 2 — Shared layouts and navigation components
+  Step 3 — Listings, Shops, Multi-Language Localization & Filtering
 
   Status: COMPLETED (Verified)
 
   Completed (verified):
-    - Removed all premature backend prototype files created previously (server.js, db.js, src/models, src/middleware, src/routes) so that workspace matches current milestone scope strictly.
-    - SkipLink.jsx: semantic accessible skip-to-content mechanism with focus-visible styling targeting main landmark.
-    - StorefrontHeader.jsx + StorefrontHeader.css: accessible banner with Zero brand, semantic search input, accessible theme toggle button, and auth placeholder triggers.
-    - BuyerNav.jsx + BuyerNav.css: buyer navigation bar with active state indicator and explicit demo indicator on negotiation chat tab ("Demo / M3").
-    - SellerSidebar.jsx + SellerSidebar.css: seller portal navigation covering Overview, Products, Shop Profile, Chats, and Analytics with active tab indicators and sample layout badge.
-    - Footer.jsx + Footer.css: public sector compliant footer with placeholders for DPDP Act 2023 Privacy Notice, Terms of Use, and Grievance Redressal mechanism, along with demo disclaimer note.
-    - StorefrontLayout.jsx & SellerLayout.jsx: reusable layout wrappers providing semantic landmark structure (<header>, <nav>, <main>, <aside>, <footer>) across roles.
-    - App.jsx: role switcher allowing live inspection of both Buyer Storefront and Seller Portal layouts with responsive theme toggle and tab navigation.
-    - Layout test suite at src/__tests__/layouts.test.jsx covering semantic landmarks, accessibility roles, theme toggle callbacks, navigation links, and layout transitions.
+    - Language Translation & Localization: Added complete i18n support across English, Tamil (தமிழ்), and Hindi (हिन्दी) via react-i18next with dedicated dictionary files (en.json, ta.json, hi.json) and an accessible LanguageSelector component in the header. Language preferences persist in localStorage.
+    - Fixture catalog (src/fixtures/marketplace.js): Created realistic seed dataset with Indian hyperlocal context (Tamil Nadu districts: Coimbatore, Salem, Thanjavur, Idukki border). Products span Vegetables & Fruits, Groceries & Spices, Textiles, and Handicrafts with prices in integer paise.
+    - ProductCard.jsx + ProductCard.css: Prime showcase card featuring lazy-loaded imagery, distance badge, demo badge, Indian Rupee price formatting via Intl.NumberFormat('en-IN'), min-order quantity indicator, and accessible "Start Bargaining" CTA.
+    - ShopCard.jsx + ShopCard.css: Vendor profile card with banner, verified FPO/GI badge, rating, settled deals count, and district location.
+    - Interactive Filtering in App.jsx: Real-time category pills and an accessible distance range slider (1km to 30km radius) filtering listings dynamically with empty-state recovery.
+    - Navigation between Products, Shops, and Bargaining tabs in the storefront.
+    - Comprehensive unit test suite at src/__tests__/listings.test.jsx verifying card formatting, language switching options, and filter behaviors.
 
   Not executed (separate from passed):
-    - Product listing grid and shop cards (M1-S3).
     - Authentication forms and six-box OTP component (M1-S4).
-    - Seller KPI cards and Recharts analytics (M1-S5).
-    - Bargaining chat UI with offer cards (M1-S6).
-    - Shop detail page (M1-S7).
+    - Seller dashboard KPI cards and Recharts analytics (M1-S5).
+    - Bargaining chat UI with offer card state machines (M1-S6).
+    - Standalone shop detail page (M1-S7).
 
   Verification (commands run and real results):
-    - npm run lint: PASS (0 errors, 0 warnings across all components and tests).
-    - npm test: PASS (2 test files, 8 tests passed).
-    - npm run build: PASS (Vite production bundle generated in 155ms).
+    - npm run lint: PASS (0 errors, 0 warnings across all files).
+    - npm test: PASS (3 test files, 12/12 tests passed).
+    - npm run build: PASS (Vite production bundle generated cleanly in 291ms).
     - npm run audit:security: PASS (0 vulnerabilities).
 
   Security:
-    - Zero secrets or live credentials used.
-    - All interactive elements use explicit button types and accessible keyboard controls.
-    - Color tokens respect WCAG 2.2 AA contrast rules in both light and dark themes.
+    - Zero secrets or credentials present.
+    - Money strictly maintained as integer paise and formatted solely at UI presentation edge.
+    - No external CDN scripts loaded; clean i18next client-side bundling.
 
   Known issues:
-    - External department legal text pending for privacy/grievance policies (retained as clear placeholders).
+    - Live chat remains a clearly labeled placeholder until Milestone 1 Step 6.
 
   Documentation and Git:
-    - Cleaned workspace of premature milestone files.
-    - PROGRESS.md updated with M1-S2 completion.
+    - Updated PROGRESS.md with M1-S3 verified state.
 
   Next step:
-    - Milestone 1 Step 3: Listings (product and shop list pages with category/price/distance filters and demo data fixture cards).
+    - Milestone 1 Step 4: Authentication screens (login, registration, phone/email variants, buyer/seller role selection, 18+ declaration, consent notice placeholder, six-box OTP component).

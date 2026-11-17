@@ -1,12 +1,15 @@
 /**
- * App.jsx — Elite Hyperlocal Marketplace Presentation
- * Features responsive editorial hero, interactive perspective switch, and prime aesthetics.
+ * App.jsx — Milestone 1 Step 3: Verified Listings & Local Shops Showcase
+ * Multi-language localization (English, Tamil, Hindi) enabled with interactive filters.
  */
 import { useState, useEffect } from 'react'
 import '../tokens.css'
 import '../base.css'
 import StorefrontLayout from './layouts/StorefrontLayout'
 import SellerLayout from './layouts/SellerLayout'
+import ProductCard from './components/ProductCard'
+import ShopCard from './components/ShopCard'
+import { DEMO_PRODUCTS, DEMO_SHOPS } from './fixtures/marketplace'
 
 function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -39,11 +42,29 @@ function useTheme() {
 export default function App() {
   const { theme, toggleTheme } = useTheme()
   const [currentRoleView, setCurrentRoleView] = useState('storefront') // 'storefront' | 'seller'
-  const [activeTab, setActiveTab] = useState('browse')
+  const [activeTab, setActiveTab] = useState('browse') // 'browse' | 'shops' | 'chats'
+  const [categoryFilter, setCategoryFilter] = useState('all')
+  const [maxDistance, setMaxDistance] = useState(15) // km
+
+  const categories = [
+    { id: 'all', label: 'All Items' },
+    { id: 'vegetables', label: 'Vegetables & Fruits' },
+    { id: 'groceries', label: 'Groceries & Spices' },
+    { id: 'handicrafts', label: 'Handicrafts & Decor' },
+    { id: 'textiles', label: 'Textiles & Handlooms' },
+  ]
+
+  const filteredProducts = DEMO_PRODUCTS.filter(p => {
+    const matchesCategory = categoryFilter === 'all' || p.category === categoryFilter
+    const matchesDistance = p.distanceKm <= maxDistance
+    return matchesCategory && matchesDistance
+  })
+
+  const filteredShops = DEMO_SHOPS.filter(s => s.distanceKm <= maxDistance)
 
   return (
     <div className="app-root">
-      {/* Top Glass Switcher Pill for Testing */}
+      {/* Top Glass Switcher Pill for Perspective Testing */}
       <aside
         aria-label="Perspective Review Controller"
         style={{
@@ -61,7 +82,7 @@ export default function App() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
           <span style={{ fontSize: '1rem' }}>🏛️</span>
           <span style={{ fontWeight: 'var(--font-weight-medium)', color: 'var(--color-text-secondary)' }}>
-            <strong>Milestone 1 Architecture:</strong> Switch between sovereign buyer &amp; multi-vendor layouts
+            <strong>Milestone 1 Architecture:</strong> Hyperlocal Marketplace Prototype
           </span>
         </div>
 
@@ -117,19 +138,11 @@ export default function App() {
           activeTab={activeTab}
           onSelectTab={setActiveTab}
         >
-          {/* Prime Editorial Hero */}
-          <section
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 'var(--space-4)',
-              marginBottom: 'var(--space-10)',
-            }}
-          >
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+          {/* Hero Header */}
+          <section style={{ marginBottom: 'var(--space-8)' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
               <span
                 style={{
-                  display: 'inline-block',
                   fontSize: 'var(--font-size-2xs)',
                   fontWeight: 'var(--font-weight-bold)',
                   textTransform: 'uppercase',
@@ -140,10 +153,10 @@ export default function App() {
                   borderRadius: 'var(--radius-full)',
                 }}
               >
-                Hyperlocal Direct Trade
+                Zero-Middleman Protocol
               </span>
               <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
-                • Zero Middleman Fee
+                • Public Sector Digital Commerce
               </span>
             </div>
 
@@ -152,110 +165,190 @@ export default function App() {
                 fontFamily: 'var(--font-display)',
                 fontSize: 'var(--font-size-4xl)',
                 fontWeight: 'var(--font-weight-bold)',
-                color: 'var(--color-text-primary)',
                 lineHeight: 'var(--line-height-tight)',
-                maxWidth: '48rem',
-                margin: 0,
+                margin: '0 0 var(--space-3) 0',
               }}
             >
-              Negotiate directly with local producers in real-time.
+              Direct Hyperlocal Negotiation.
             </h1>
-
             <p
               style={{
                 fontSize: 'var(--font-size-md)',
                 color: 'var(--color-text-secondary)',
                 lineHeight: 'var(--line-height-relaxed)',
-                maxWidth: '40rem',
+                maxWidth: '44rem',
                 margin: 0,
               }}
             >
-              Connect with verified neighborhood grocers, organic farmers, and artisans. Make realistic
-              counter-offers governed by transparent market safeguards.
+              Browse verified farm harvests, spices, and regional handlooms. Negotiate fair per-unit prices
+              directly with local shop owners with privacy-backed floor protection.
             </p>
           </section>
 
-          {/* Interactive Showcase Preview */}
+          {/* Filter Bar */}
           <section
+            aria-label="Marketplace Filters"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: 'var(--space-6)',
-              marginBottom: 'var(--space-10)',
+              background: 'var(--color-surface)',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius-xl)',
+              padding: 'var(--space-4) var(--space-6)',
+              marginBottom: 'var(--space-8)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 'var(--space-4)',
+              boxShadow: 'var(--shadow-xs)',
             }}
           >
-            <div
-              style={{
-                background: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-xl)',
-                padding: 'var(--space-6)',
-                boxShadow: 'var(--shadow-sm)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--space-3)',
-              }}
-            >
-              <div style={{ fontSize: '2rem' }}>🌿</div>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-lg)', margin: 0 }}>
-                Hyperlocal Fresh Groceries
-              </h3>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
-                Zero-cold-chain vegetables and native farm produce sourced within your 15km district radius.
-              </p>
-              <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-accent-text)', fontWeight: '600' }}>
-                Wired in Step 3 →
-              </span>
+            {/* Category Pills */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+              {categories.map(cat => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setCategoryFilter(cat.id)}
+                  style={{
+                    padding: 'var(--space-1-5) var(--space-3-5)',
+                    borderRadius: 'var(--radius-full)',
+                    fontSize: 'var(--font-size-xs)',
+                    fontWeight: categoryFilter === cat.id ? '600' : '500',
+                    background: categoryFilter === cat.id ? 'var(--color-primary)' : 'var(--color-bg-subtle)',
+                    color: categoryFilter === cat.id ? '#ffffff' : 'var(--color-text-secondary)',
+                    border: '1px solid var(--color-border)',
+                    transition: 'all var(--transition-fast)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {cat.label}
+                </button>
+              ))}
             </div>
 
-            <div
-              style={{
-                background: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-xl)',
-                padding: 'var(--space-6)',
-                boxShadow: 'var(--shadow-sm)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--space-3)',
-              }}
-            >
-              <div style={{ fontSize: '2rem' }}>🤝</div>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-lg)', margin: 0 }}>
-                Rule-Governed Haggling
-              </h3>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
-                Lowball guard (50% base cutoff), counter-round limits (5 max), and private seller floor secrecy.
-              </p>
-              <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-accent-text)', fontWeight: '600' }}>
-                Wired in Step 6 →
-              </span>
-            </div>
-
-            <div
-              style={{
-                background: 'var(--color-surface)',
-                border: '1px solid var(--color-border)',
-                borderRadius: 'var(--radius-xl)',
-                padding: 'var(--space-6)',
-                boxShadow: 'var(--shadow-sm)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--space-3)',
-              }}
-            >
-              <div style={{ fontSize: '2rem' }}>🛡️</div>
-              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-lg)', margin: 0 }}>
-                Advisory AI Pricing
-              </h3>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
-                Grounded market benchmarks with explicit confidence and evidence basis. Model is untrusted.
-              </p>
-              <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-accent-text)', fontWeight: '600' }}>
-                Wired in Step 6 / M3 →
-              </span>
+            {/* Distance Slider Control */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+              <label
+                htmlFor="distance-slider"
+                style={{ fontSize: 'var(--font-size-xs)', fontWeight: '600', color: 'var(--color-text-secondary)' }}
+              >
+                Radius: <span style={{ color: 'var(--color-primary)' }}>{maxDistance} km</span>
+              </label>
+              <input
+                id="distance-slider"
+                type="range"
+                min="1"
+                max="30"
+                value={maxDistance}
+                onChange={e => setMaxDistance(Number(e.target.value))}
+                style={{ cursor: 'pointer', accentColor: 'var(--color-primary)' }}
+              />
             </div>
           </section>
+
+          {/* Content Switching between Products, Shops, or Chat tab */}
+          {activeTab === 'browse' && (
+            <section aria-label="Available Product Listings">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--space-4)' }}>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)', margin: 0 }}>
+                  Produce &amp; Crafted Items
+                </h2>
+                <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
+                  Showing {filteredProducts.length} verified listings
+                </span>
+              </div>
+
+              {filteredProducts.length > 0 ? (
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+                    gap: 'var(--space-6)',
+                  }}
+                >
+                  {filteredProducts.map(product => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              ) : (
+                <div
+                  style={{
+                    padding: 'var(--space-12)',
+                    textAlign: 'center',
+                    background: 'var(--color-surface)',
+                    borderRadius: 'var(--radius-xl)',
+                    border: '1px dashed var(--color-border)',
+                  }}
+                >
+                  <p style={{ fontSize: 'var(--font-size-md)', color: 'var(--color-text-secondary)', margin: 0 }}>
+                    No items found within {maxDistance} km for this category.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCategoryFilter('all')
+                      setMaxDistance(30)
+                    }}
+                    style={{
+                      marginTop: 'var(--space-3)',
+                      color: 'var(--color-primary)',
+                      fontWeight: '600',
+                      textDecoration: 'underline',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Reset filters to 30km
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
+
+          {activeTab === 'shops' && (
+            <section aria-label="Verified Local Stores">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--space-4)' }}>
+                <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)', margin: 0 }}>
+                  Nearby Vendor Outlets
+                </h2>
+                <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
+                  Showing {filteredShops.length} registered shops
+                </span>
+              </div>
+
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+                  gap: 'var(--space-6)',
+                }}
+              >
+                {filteredShops.map(shop => (
+                  <ShopCard key={shop.id} shop={shop} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {activeTab === 'chats' && (
+            <section
+              style={{
+                padding: 'var(--space-12)',
+                textAlign: 'center',
+                background: 'var(--color-surface)',
+                borderRadius: 'var(--radius-xl)',
+                border: '1px dashed var(--color-border)',
+              }}
+            >
+              <div style={{ fontSize: '3rem', marginBottom: 'var(--space-2)' }}>💬</div>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)' }}>
+                Live Bargaining Chat — Scheduled for Milestone 1 Step 6
+              </h2>
+              <p style={{ color: 'var(--color-text-secondary)', maxWidth: '32rem', margin: 'var(--space-2) auto 0 auto' }}>
+                Rule-governed negotiation engine with atomic version locks, 5-round haggling limit,
+                anti-lowball filter (50% base cutoff), and real-time Socket.IO synchronization.
+              </p>
+            </section>
+          )}
         </StorefrontLayout>
       ) : (
         <SellerLayout
@@ -264,106 +357,26 @@ export default function App() {
           activeTab={activeTab}
           onSelectTab={setActiveTab}
         >
-          {/* Seller Workspace Hero */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)', marginBottom: 'var(--space-8)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
-              <div>
-                <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-3xl)', margin: 0 }}>
-                  Seller Portal: {activeTab.toUpperCase()}
-                </h1>
-                <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--font-size-sm)', margin: 'var(--space-1) 0 0 0' }}>
-                  Manage catalog, calibrate floor prices, and handle incoming buyer offers with atomic locking.
-                </p>
-              </div>
+          {/* Seller Workspace view */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-3xl)', margin: 0 }}>
+              Vendor Console — {activeTab.toUpperCase()}
+            </h1>
+            <p style={{ color: 'var(--color-text-secondary)', margin: 0 }}>
+              Multi-vendor dashboard. Seller-scoped inventory and private floor configurations.
+            </p>
 
-              <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 'var(--space-1-5)',
-                    padding: 'var(--space-2) var(--space-3)',
-                    background: 'var(--color-surface)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 'var(--radius-md)',
-                    fontSize: 'var(--font-size-xs)',
-                    color: 'var(--color-text-secondary)',
-                  }}
-                >
-                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--color-success)' }} />
-                  Replication Healthy
-                </span>
-              </div>
-            </div>
-
-            {/* Quick KPI Specimen Preview */}
             <div
               style={{
+                marginTop: 'var(--space-6)',
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                gap: 'var(--space-4)',
-                marginTop: 'var(--space-4)',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+                gap: 'var(--space-6)',
               }}
             >
-              <div
-                style={{
-                  background: 'var(--color-surface)',
-                  padding: 'var(--space-4)',
-                  borderRadius: 'var(--radius-lg)',
-                  border: '1px solid var(--color-border)',
-                  boxShadow: 'var(--shadow-xs)',
-                }}
-              >
-                <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase', margin: 0 }}>
-                  Active Bargains
-                </p>
-                <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)', fontWeight: 'bold', margin: 'var(--space-1) 0 0 0' }}>
-                  14
-                </p>
-                <span style={{ fontSize: 'var(--font-size-2xs)', color: 'var(--color-success-text)' }}>
-                  Sample specimen
-                </span>
-              </div>
-
-              <div
-                style={{
-                  background: 'var(--color-surface)',
-                  padding: 'var(--space-4)',
-                  borderRadius: 'var(--radius-lg)',
-                  border: '1px solid var(--color-border)',
-                  boxShadow: 'var(--shadow-xs)',
-                }}
-              >
-                <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase', margin: 0 }}>
-                  Acceptance Rate
-                </p>
-                <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)', fontWeight: 'bold', margin: 'var(--space-1) 0 0 0' }}>
-                  64.2%
-                </p>
-                <span style={{ fontSize: 'var(--font-size-2xs)', color: 'var(--color-accent-text)' }}>
-                  Past 30 days
-                </span>
-              </div>
-
-              <div
-                style={{
-                  background: 'var(--color-surface)',
-                  padding: 'var(--space-4)',
-                  borderRadius: 'var(--radius-lg)',
-                  border: '1px solid var(--color-border)',
-                  boxShadow: 'var(--shadow-xs)',
-                }}
-              >
-                <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', textTransform: 'uppercase', margin: 0 }}>
-                  Listed Products
-                </p>
-                <p style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)', fontWeight: 'bold', margin: 'var(--space-1) 0 0 0' }}>
-                  28 items
-                </p>
-                <span style={{ fontSize: 'var(--font-size-2xs)', color: 'var(--color-text-muted)' }}>
-                  All with private floor
-                </span>
-              </div>
+              {DEMO_PRODUCTS.slice(0, 2).map(product => (
+                <ProductCard key={product.id} product={product} />
+              ))}
             </div>
           </div>
         </SellerLayout>

@@ -1,59 +1,45 @@
 {
   "app": {
     "name": "Zero",
-    "tagline": "Hyperlocal Marketplace"
+    "tagline": "Hyperlocal Marketplace",
+    "subtag": "Direct Trade"
   },
   "nav": {
-    "browse": "Browse Products",
-    "shops": "Shops",
-    "chats": "Chats",
+    "explore": "Explore Marketplace",
+    "shops": "Verified Local Shops",
+    "chats": "Live Bargaining",
     "login": "Log In",
-    "register": "Register",
-    "logout": "Log Out"
+    "join": "Join Marketplace",
+    "radius": "Hyperlocal Radius: Within 15 km"
   },
   "theme": {
-    "toggle": "Toggle theme",
     "light": "Light",
     "dark": "Dark"
   },
-  "auth": {
-    "login": "Log In",
-    "register": "Register",
-    "otp": "Enter OTP",
-    "eligibility": "I confirm I am 18 years or older",
-    "consent": "I agree to the Terms of Use and Privacy Policy"
+  "hero": {
+    "badge": "Hyperlocal Direct Trade",
+    "fee": "Zero Middleman Fee",
+    "title": "Negotiate directly with local producers in real-time.",
+    "desc": "Connect with verified neighborhood grocers, organic farmers, and artisans. Make realistic counter-offers governed by transparent market safeguards."
   },
-  "product": {
+  "listings": {
+    "title": "Fresh Local Harvests & Artisan Crafts",
+    "allCategories": "All Categories",
+    "vegetables": "Vegetables & Fruits",
+    "groceries": "Groceries & Spices",
+    "handicrafts": "Handicrafts & Decor",
+    "textiles": "Textiles & Handlooms",
+    "searchPlaceholder": "Search farm produce, textiles, crafts...",
     "startBargain": "Start Bargain",
     "loginRequired": "Login required to start bargaining",
-    "perUnit": "per {{unit}}"
-  },
-  "offer": {
-    "pending": "Pending",
-    "accepted": "Accepted",
-    "rejected": "Rejected",
-    "countered": "Countered",
-    "expired": "Expired",
-    "withdrawn": "Withdrawn"
-  },
-  "seller": {
-    "dashboard": "Dashboard",
-    "products": "Products",
-    "shopProfile": "Shop Profile",
-    "chats": "Chats",
-    "analytics": "Analytics"
-  },
-  "common": {
-    "loading": "Loading…",
-    "error": "Something went wrong",
-    "retry": "Try again",
-    "noResults": "No results found",
-    "demoData": "Demo data — not real activity",
-    "sampleData": "Sample data — live data in Milestone 3"
+    "verified": "Verified Shop",
+    "floorProtected": "Floor Protected",
+    "demoBadge": "Demo Sample"
   },
   "footer": {
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Use",
-    "grievance": "Grievance Redressal"
+    "privacy": "Privacy Policy & Data Notice",
+    "terms": "Terms of Public Use",
+    "grievance": "Statutory Grievance Redressal",
+    "disclaimer": "Public Sector Pilot Disclaimer: Demonstrator prototype operating with mock seed listings. Negotiated agreements are non-binding; fulfillment and settlements occur in-person."
   }
 }

@@ -2,6 +2,7 @@
  * StorefrontHeader.jsx — Elite glassmorphic header
  */
 import '../styles/StorefrontHeader.css'
+import LanguageSelector from './LanguageSelector'
 
 export default function StorefrontHeader({ theme, onToggleTheme }) {
   return (
@@ -43,6 +44,8 @@ export default function StorefrontHeader({ theme, onToggleTheme }) {
         </form>
 
         <div className="header-actions">
+          <LanguageSelector />
+
           <button
             type="button"
             className="btn-theme-toggle"
