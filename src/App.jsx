@@ -11,8 +11,9 @@ import ProductCard from './components/ProductCard'
 import ShopCard from './components/ShopCard'
 import AuthModal from './components/AuthModal'
 import SellerDashboard from './components/SellerDashboard'
+import BargainingChat from './components/BargainingChat'
 import './styles/FilterBar.css'
-import { DEMO_PRODUCTS, DEMO_SHOPS } from './fixtures/marketplace'
+import { DEMO_PRODUCTS, DEMO_SHOPS, DEMO_CHAT_SESSIONS } from './fixtures/marketplace'
 
 function useTheme() {
   const [theme, setTheme] = useState(() => {
@@ -48,6 +49,7 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('browse') // 'browse' | 'shops' | 'chats'
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [maxDistance, setMaxDistance] = useState(15) // km
+  const [selectedSession, setSelectedSession] = useState(DEMO_CHAT_SESSIONS[0])
 
   // Auth Modal State
   const [authModalState, setAuthModalState] = useState({ isOpen: false, mode: 'login', role: 'buyer' })
@@ -268,7 +270,47 @@ export default function App() {
                     <ProductCard
                       key={product.id}
                       product={product}
-                      onStartBargain={() => handleOpenAuth('login', 'buyer')}
+                      onStartBargain={() => {
+                        const existing = DEMO_CHAT_SESSIONS.find(s => s.productId === product.id)
+                        if (existing) {
+                          setSelectedSession(existing)
+                        } else {
+                          setSelectedSession({
+                            id: `session-${Date.now()}`,
+                            productId: product.id,
+                            productName: product.name,
+                            productImage: product.image,
+                            unit: product.unit,
+                            basePricePaise: product.basePricePaise,
+                            minOrderQty: product.minOrderQty,
+                            stock: product.stock,
+                            shopId: product.shopId,
+                            shopName: product.shopName,
+                            buyerName: 'Selvam R.',
+                            sellerName: product.shopName,
+                            status: 'active',
+                            lastMessageAt: 'Just now',
+                            counterRoundCount: 0,
+                            messages: [
+                              {
+                                id: `msg-start-${Date.now()}`,
+                                senderRole: 'system',
+                                type: 'system',
+                                content: `Negotiation session started for ${product.name}. Propose a fair offer per unit.`,
+                                timestamp: 'Just now',
+                              },
+                            ],
+                            aiSuggestion: {
+                              suggestedUnitPricePaise: Math.round(product.basePricePaise * 0.88),
+                              rangeMinPaise: Math.round(product.basePricePaise * 0.82),
+                              rangeMaxPaise: Math.round(product.basePricePaise * 0.92),
+                              basis: `Based on regional retail price trends and MOQ of ${product.minOrderQty} ${product.unit}.`,
+                              disclaimer: 'Illustrative AI advisory estimate — non-binding.',
+                            },
+                          })
+                        }
+                        setActiveTab('chats')
+                      }}
                     />
                   ))}
                 </div>
@@ -332,23 +374,33 @@ export default function App() {
           )}
 
           {activeTab === 'chats' && (
-            <section
-              style={{
-                padding: 'var(--space-12)',
-                textAlign: 'center',
-                background: 'var(--color-surface)',
-                borderRadius: 'var(--radius-xl)',
-                border: '1px dashed var(--color-border)',
-              }}
-            >
-              <div style={{ fontSize: '3rem', marginBottom: 'var(--space-2)' }}>💬</div>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)' }}>
-                Live Bargaining Chat — Scheduled for Milestone 1 Step 6
-              </h2>
-              <p style={{ color: 'var(--color-text-secondary)', maxWidth: '32rem', margin: 'var(--space-2) auto 0 auto' }}>
-                Rule-governed negotiation engine with atomic version locks, 5-round haggling limit,
-                anti-lowball filter (50% base cutoff), and real-time Socket.IO synchronization.
-              </p>
+            <section aria-label="Live Bargaining Chat" style={{ maxWidth: '48rem', margin: '0 auto' }}>
+              <div style={{ display: 'flex', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
+                {DEMO_CHAT_SESSIONS.map(s => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSelectedSession(s)}
+                    style={{
+                      padding: 'var(--space-1-5) var(--space-3)',
+                      borderRadius: 'var(--radius-full)',
+                      border: '1px solid var(--color-border)',
+                      background: selectedSession?.id === s.id ? 'var(--color-primary)' : 'var(--color-surface)',
+                      color: selectedSession?.id === s.id ? '#ffffff' : 'var(--color-text-secondary)',
+                      fontSize: 'var(--font-size-xs)',
+                      fontWeight: 'bold',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    💬 {s.productName.split(' ')[0]} ({s.status})
+                  </button>
+                ))}
+              </div>
+              <BargainingChat
+                session={selectedSession}
+                currentRole="buyer"
+                onBack={() => setActiveTab('browse')}
+              />
             </section>
           )}
         </StorefrontLayout>
@@ -362,6 +414,35 @@ export default function App() {
         >
           {activeTab === 'overview' || activeTab === 'analytics' ? (
             <SellerDashboard />
+          ) : activeTab === 'offers' ? (
+            <section aria-label="Seller Inquiries and Offers" style={{ maxWidth: '48rem', margin: '0 auto' }}>
+              <div style={{ display: 'flex', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
+                {DEMO_CHAT_SESSIONS.map(s => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSelectedSession(s)}
+                    style={{
+                      padding: 'var(--space-1-5) var(--space-3)',
+                      borderRadius: 'var(--radius-full)',
+                      border: '1px solid var(--color-border)',
+                      background: selectedSession?.id === s.id ? 'var(--color-primary)' : 'var(--color-surface)',
+                      color: selectedSession?.id === s.id ? '#ffffff' : 'var(--color-text-secondary)',
+                      fontSize: 'var(--font-size-xs)',
+                      fontWeight: 'bold',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    📩 Buyer: {s.buyerName} ({s.status})
+                  </button>
+                ))}
+              </div>
+              <BargainingChat
+                session={selectedSession}
+                currentRole="seller"
+                onBack={() => setActiveTab('overview')}
+              />
+            </section>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
