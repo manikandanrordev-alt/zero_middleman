@@ -74,11 +74,11 @@ describe('Milestone 1 Step 2 Shared Layouts and Components', () => {
     render(<App />)
     expect(screen.getByText(/direct hyperlocal negotiation/i)).toBeDefined()
 
-    const sellerBtn = screen.getByRole('button', { name: /seller management/i })
+    const sellerBtn = screen.getByRole('button', { name: /seller console/i })
     fireEvent.click(sellerBtn)
     expect(screen.getByText(/vendor console — OVERVIEW/i)).toBeDefined()
 
-    const buyerBtn = screen.getByRole('button', { name: /buyer marketplace/i })
+    const buyerBtn = screen.getByRole('button', { name: /buyer storefront/i })
     fireEvent.click(buyerBtn)
     expect(screen.getByText(/direct hyperlocal negotiation/i)).toBeDefined()
   })

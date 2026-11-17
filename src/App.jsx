@@ -92,55 +92,66 @@ export default function App() {
           fontSize: 'var(--font-size-xs)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-          <span style={{ fontSize: '1rem' }}>🏛️</span>
-          <span style={{ fontWeight: 'var(--font-weight-medium)', color: 'var(--color-text-secondary)' }}>
-            <strong>Milestone 1 Architecture:</strong> Hyperlocal Marketplace Prototype
-          </span>
-        </div>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 'var(--space-2)',
+            width: '100%',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+            <span style={{ fontSize: '1rem' }}>🏛️</span>
+            <span style={{ fontWeight: 'var(--font-weight-medium)', color: 'var(--color-text-secondary)' }}>
+              <strong>Zero:</strong> Hyperlocal Prototype
+            </span>
+          </div>
 
-        <div style={{ display: 'flex', gap: 'var(--space-1-5)' }}>
-          <button
-            type="button"
-            onClick={() => {
-              setCurrentRoleView('storefront')
-              setActiveTab('browse')
-            }}
-            style={{
-              padding: 'var(--space-1) var(--space-3)',
-              backgroundColor: currentRoleView === 'storefront' ? 'var(--color-primary)' : 'var(--color-surface)',
-              color: currentRoleView === 'storefront' ? '#ffffff' : 'var(--color-text-secondary)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 'var(--radius-full)',
-              cursor: 'pointer',
-              fontWeight: currentRoleView === 'storefront' ? '600' : '500',
-              boxShadow: currentRoleView === 'storefront' ? '0 2px 8px var(--color-primary-tint)' : 'none',
-              transition: 'all var(--transition-fast)',
-            }}
-          >
-            Buyer Marketplace
-          </button>
+          <div style={{ display: 'flex', gap: 'var(--space-1-5)' }}>
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentRoleView('storefront')
+                setActiveTab('browse')
+              }}
+              style={{
+                padding: 'var(--space-1) var(--space-3)',
+                backgroundColor: currentRoleView === 'storefront' ? 'var(--color-primary)' : 'var(--color-surface)',
+                color: currentRoleView === 'storefront' ? '#ffffff' : 'var(--color-text-secondary)',
+                border: '1px solid var(--color-border)',
+                borderRadius: 'var(--radius-full)',
+                cursor: 'pointer',
+                fontSize: 'var(--font-size-2xs)',
+                fontWeight: currentRoleView === 'storefront' ? '600' : '500',
+                transition: 'all var(--transition-fast)',
+              }}
+            >
+              Buyer Storefront
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setCurrentRoleView('seller')
-              setActiveTab('overview')
-            }}
-            style={{
-              padding: 'var(--space-1) var(--space-3)',
-              backgroundColor: currentRoleView === 'seller' ? 'var(--color-primary)' : 'var(--color-surface)',
-              color: currentRoleView === 'seller' ? '#ffffff' : 'var(--color-text-secondary)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 'var(--radius-full)',
-              cursor: 'pointer',
-              fontWeight: currentRoleView === 'seller' ? '600' : '500',
-              boxShadow: currentRoleView === 'seller' ? '0 2px 8px var(--color-primary-tint)' : 'none',
-              transition: 'all var(--transition-fast)',
-            }}
-          >
-            Seller Management
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentRoleView('seller')
+                setActiveTab('overview')
+              }}
+              style={{
+                padding: 'var(--space-1) var(--space-3)',
+                backgroundColor: currentRoleView === 'seller' ? 'var(--color-primary)' : 'var(--color-surface)',
+                color: currentRoleView === 'seller' ? '#ffffff' : 'var(--color-text-secondary)',
+                border: '1px solid var(--color-border)',
+                borderRadius: 'var(--radius-full)',
+                cursor: 'pointer',
+                fontSize: 'var(--font-size-2xs)',
+                fontWeight: currentRoleView === 'seller' ? '600' : '500',
+                transition: 'all var(--transition-fast)',
+              }}
+            >
+              Seller Console
+            </button>
+          </div>
         </div>
       </aside>
 
