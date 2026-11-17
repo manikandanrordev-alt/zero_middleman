@@ -9,6 +9,7 @@ import StorefrontLayout from './layouts/StorefrontLayout'
 import SellerLayout from './layouts/SellerLayout'
 import ProductCard from './components/ProductCard'
 import ShopCard from './components/ShopCard'
+import AuthModal from './components/AuthModal'
 import { DEMO_PRODUCTS, DEMO_SHOPS } from './fixtures/marketplace'
 
 function useTheme() {
@@ -45,6 +46,17 @@ export default function App() {
   const [activeTab, setActiveTab] = useState('browse') // 'browse' | 'shops' | 'chats'
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [maxDistance, setMaxDistance] = useState(15) // km
+
+  // Auth Modal State
+  const [authModalState, setAuthModalState] = useState({ isOpen: false, mode: 'login', role: 'buyer' })
+
+  const handleOpenAuth = (mode = 'login', role = 'buyer') => {
+    setAuthModalState({ isOpen: true, mode, role })
+  }
+
+  const handleCloseAuth = () => {
+    setAuthModalState(prev => ({ ...prev, isOpen: false }))
+  }
 
   const categories = [
     { id: 'all', label: 'All Items' },
@@ -137,6 +149,7 @@ export default function App() {
           onToggleTheme={toggleTheme}
           activeTab={activeTab}
           onSelectTab={setActiveTab}
+          onOpenAuth={handleOpenAuth}
         >
           {/* Hero Header */}
           <section style={{ marginBottom: 'var(--space-8)' }}>
@@ -267,7 +280,11 @@ export default function App() {
                   }}
                 >
                   {filteredProducts.map(product => (
-                    <ProductCard key={product.id} product={product} />
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onStartBargain={() => handleOpenAuth('login', 'buyer')}
+                    />
                   ))}
                 </div>
               ) : (
@@ -356,6 +373,7 @@ export default function App() {
           onToggleTheme={toggleTheme}
           activeTab={activeTab}
           onSelectTab={setActiveTab}
+          onOpenAuth={handleOpenAuth}
         >
           {/* Seller Workspace view */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
@@ -381,6 +399,13 @@ export default function App() {
           </div>
         </SellerLayout>
       )}
+      {/* Auth Modal Component */}
+      <AuthModal
+        isOpen={authModalState.isOpen}
+        onClose={handleCloseAuth}
+        initialMode={authModalState.mode}
+        initialRole={authModalState.role}
+      />
     </div>
   )
 }

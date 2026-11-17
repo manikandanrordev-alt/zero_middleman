@@ -43,6 +43,10 @@ export default [
         localStorage: 'readonly',
         console: 'readonly',
         alert: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
       },
     },
     settings: {

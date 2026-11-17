@@ -12,11 +12,12 @@ export default function SellerLayout({
   onToggleTheme,
   activeTab,
   onSelectTab,
+  onOpenAuth,
 }) {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <SkipLink targetId="seller-main" />
-      <StorefrontHeader theme={theme} onToggleTheme={onToggleTheme} />
+      <StorefrontHeader theme={theme} onToggleTheme={onToggleTheme} onOpenAuth={onOpenAuth} />
       <div style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 140px)' }}>
         <SellerSidebar activeTab={activeTab} onSelectTab={onSelectTab} />
         <main

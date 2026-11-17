@@ -6,41 +6,43 @@ blockers, and next approved step. Updated after each verified step.
 
 --------------------------------------------------------------------------------
 Milestone 1 — Foundation, Design System, and Reusable UI
-  Step 3 — Listings, Shops, Multi-Language Localization & Filtering
+  Step 4 — Authentication Screens & 6-Box OTP Verification
 
   Status: COMPLETED (Verified)
 
   Completed (verified):
-    - Language Translation & Localization: Added complete i18n support across English, Tamil (தமிழ்), and Hindi (हिन्दी) via react-i18next with dedicated dictionary files (en.json, ta.json, hi.json) and an accessible LanguageSelector component in the header. Language preferences persist in localStorage.
-    - Fixture catalog (src/fixtures/marketplace.js): Created realistic seed dataset with Indian hyperlocal context (Tamil Nadu districts: Coimbatore, Salem, Thanjavur, Idukki border). Products span Vegetables & Fruits, Groceries & Spices, Textiles, and Handicrafts with prices in integer paise.
-    - ProductCard.jsx + ProductCard.css: Prime showcase card featuring lazy-loaded imagery, distance badge, demo badge, Indian Rupee price formatting via Intl.NumberFormat('en-IN'), min-order quantity indicator, and accessible "Start Bargaining" CTA.
-    - ShopCard.jsx + ShopCard.css: Vendor profile card with banner, verified FPO/GI badge, rating, settled deals count, and district location.
-    - Interactive Filtering in App.jsx: Real-time category pills and an accessible distance range slider (1km to 30km radius) filtering listings dynamically with empty-state recovery.
-    - Navigation between Products, Shops, and Bargaining tabs in the storefront.
-    - Comprehensive unit test suite at src/__tests__/listings.test.jsx verifying card formatting, language switching options, and filter behaviors.
+    - OtpInput.jsx + OtpInput.css: Created government-grade accessible 6-box OTP component featuring numeric inputMode, auto-advance on keystroke, backspace previous-box navigation, clipboard paste support, active/filled/error states, and reduced-motion compliant error shake.
+    - AuthModal.jsx + AuthModal.css: Elite glassmorphic authentication dialog featuring:
+        * Seamless animated tab toggle between Login ("Sign In") and Registration.
+        * Identifier toggle allowing phone (+91) or email address credentials.
+        * Role selector cards (Buyer Account vs Registered Seller Storefront) with dynamic shop name field for sellers.
+        * DPDP Act 2023 compliance checkboxes: mandatory 18+ legal adult eligibility declaration and data minimization consent.
+        * Two-step authentication flow: Credentials submission -> 6-box OTP entry with 60-second cooldown timer -> Identity confirmation success screen.
+    - Integrated AuthModal into StorefrontHeader ("Log In", "Join Marketplace") and ProductCard ("Start Bargaining" CTA).
+    - Unit test suite at src/__tests__/auth.test.jsx covering 6-box rendering, 18+ eligibility requirement enforcement, role selection, and identifier switching.
 
   Not executed (separate from passed):
-    - Authentication forms and six-box OTP component (M1-S4).
     - Seller dashboard KPI cards and Recharts analytics (M1-S5).
-    - Bargaining chat UI with offer card state machines (M1-S6).
+    - Bargaining chat UI with offer cards (M1-S6).
     - Standalone shop detail page (M1-S7).
+    - Real SMS gateway OTP delivery & MongoDB token persistence (Milestone 2 scope).
 
   Verification (commands run and real results):
-    - npm run lint: PASS (0 errors, 0 warnings across all files).
-    - npm test: PASS (3 test files, 12/12 tests passed).
-    - npm run build: PASS (Vite production bundle generated cleanly in 291ms).
+    - npm run lint: PASS (0 errors, 0 warnings).
+    - npm test: PASS (4 test files, 16/16 tests passed).
+    - npm run build: PASS (Production bundle created in 215ms).
     - npm run audit:security: PASS (0 vulnerabilities).
 
   Security:
-    - Zero secrets or credentials present.
-    - Money strictly maintained as integer paise and formatted solely at UI presentation edge.
-    - No external CDN scripts loaded; clean i18next client-side bundling.
+    - No real credentials or tokens transmitted or stored.
+    - DPDP Act 18+ declaration strictly enforced before registration can proceed.
+    - All inputs use proper HTML5 types, autocomplete attributes, and ARIA accessibility labels.
 
   Known issues:
-    - Live chat remains a clearly labeled placeholder until Milestone 1 Step 6.
+    - OTP verification in M1 operates in demonstration mode (accepts any 6 digits e.g. 123456); live HMAC-SHA256 peppered OTP verification is wired in Milestone 2.
 
   Documentation and Git:
-    - Updated PROGRESS.md with M1-S3 verified state.
+    - Updated PROGRESS.md with M1-S4 verified status.
 
   Next step:
-    - Milestone 1 Step 4: Authentication screens (login, registration, phone/email variants, buyer/seller role selection, 18+ declaration, consent notice placeholder, six-box OTP component).
+    - Milestone 1 Step 5: Seller dashboard (KPI cards: Total Inquiries, Acceptance Rate, Products Listed, Negotiated Value; Recharts specimens: inquiry outcomes, top-5 product visits, 7-day trend).

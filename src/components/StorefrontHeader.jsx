@@ -4,7 +4,7 @@
 import '../styles/StorefrontHeader.css'
 import LanguageSelector from './LanguageSelector'
 
-export default function StorefrontHeader({ theme, onToggleTheme }) {
+export default function StorefrontHeader({ theme, onToggleTheme, onOpenAuth }) {
   return (
     <header className="storefront-header" role="banner">
       <div className="container-prime storefront-header-inner">
@@ -59,7 +59,7 @@ export default function StorefrontHeader({ theme, onToggleTheme }) {
           <button
             type="button"
             className="btn-auth btn-auth-secondary"
-            onClick={() => alert('Log In modal placeholder (Milestone 2)')}
+            onClick={() => onOpenAuth && onOpenAuth('login', 'buyer')}
           >
             Log In
           </button>
@@ -67,7 +67,7 @@ export default function StorefrontHeader({ theme, onToggleTheme }) {
           <button
             type="button"
             className="btn-auth btn-auth-primary"
-            onClick={() => alert('Register modal placeholder (Milestone 2)')}
+            onClick={() => onOpenAuth && onOpenAuth('register', 'buyer')}
           >
             Join Marketplace
           </button>

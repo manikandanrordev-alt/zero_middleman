@@ -12,11 +12,12 @@ export default function StorefrontLayout({
   onToggleTheme,
   activeTab,
   onSelectTab,
+  onOpenAuth,
 }) {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <SkipLink targetId="storefront-main" />
-      <StorefrontHeader theme={theme} onToggleTheme={onToggleTheme} />
+      <StorefrontHeader theme={theme} onToggleTheme={onToggleTheme} onOpenAuth={onOpenAuth} />
       <BuyerNav activeTab={activeTab} onSelectTab={onSelectTab} />
       <main id="storefront-main" tabIndex="-1" style={{ flex: 1, padding: 'var(--space-8) 0' }}>
         <div className="container-prime">{children}</div>
