@@ -374,27 +374,50 @@ export default function App() {
           )}
 
           {activeTab === 'chats' && (
-            <section aria-label="Live Bargaining Chat" style={{ maxWidth: '48rem', margin: '0 auto' }}>
-              <div style={{ display: 'flex', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
-                {DEMO_CHAT_SESSIONS.map(s => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setSelectedSession(s)}
-                    style={{
-                      padding: 'var(--space-1-5) var(--space-3)',
-                      borderRadius: 'var(--radius-full)',
-                      border: '1px solid var(--color-border)',
-                      background: selectedSession?.id === s.id ? 'var(--color-primary)' : 'var(--color-surface)',
-                      color: selectedSession?.id === s.id ? '#ffffff' : 'var(--color-text-secondary)',
-                      fontSize: 'var(--font-size-xs)',
-                      fontWeight: 'bold',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    💬 {s.productName.split(' ')[0]} ({s.status})
-                  </button>
-                ))}
+            <section aria-label="Live Bargaining Chat" style={{ maxWidth: '52rem', margin: '0 auto' }}>
+              <div style={{ marginBottom: 'var(--space-4)' }}>
+                <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 'bold', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-2)' }}>
+                  Switch Bargaining Session (Inspect All Negotiation States):
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+                  {DEMO_CHAT_SESSIONS.map(s => {
+                    const statusEmoji = {
+                      active: '🟢 Pending Offer',
+                      agreed: '🤝 Agreed (Accepted)',
+                      rejected: '❌ Declined',
+                      expired: '⏳ Expired (24h)',
+                      withdrawn: '↩️ Withdrawn',
+                    }[s.status] || s.status
+
+                    const isSelected = selectedSession?.id === s.id
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSelectedSession(s)}
+                        style={{
+                          padding: 'var(--space-2) var(--space-3)',
+                          borderRadius: 'var(--radius-lg)',
+                          border: isSelected ? '1.5px solid var(--color-primary)' : '1px solid var(--color-border)',
+                          background: isSelected ? 'var(--color-primary-tint)' : 'var(--color-surface)',
+                          color: isSelected ? 'var(--color-primary)' : 'var(--color-text-secondary)',
+                          fontSize: 'var(--font-size-xs)',
+                          fontWeight: isSelected ? 'bold' : 'normal',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          transition: 'all var(--transition-fast)',
+                        }}
+                      >
+                        <span>{s.productName.split(' ')[0]}</span>
+                        <span style={{ fontSize: '10px', opacity: 0.85, padding: '1px 6px', background: 'var(--color-bg)', borderRadius: 'var(--radius-full)' }}>
+                          {statusEmoji}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
               <BargainingChat
                 session={selectedSession}
@@ -415,27 +438,50 @@ export default function App() {
           {activeTab === 'overview' || activeTab === 'analytics' ? (
             <SellerDashboard />
           ) : activeTab === 'offers' ? (
-            <section aria-label="Seller Inquiries and Offers" style={{ maxWidth: '48rem', margin: '0 auto' }}>
-              <div style={{ display: 'flex', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
-                {DEMO_CHAT_SESSIONS.map(s => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setSelectedSession(s)}
-                    style={{
-                      padding: 'var(--space-1-5) var(--space-3)',
-                      borderRadius: 'var(--radius-full)',
-                      border: '1px solid var(--color-border)',
-                      background: selectedSession?.id === s.id ? 'var(--color-primary)' : 'var(--color-surface)',
-                      color: selectedSession?.id === s.id ? '#ffffff' : 'var(--color-text-secondary)',
-                      fontSize: 'var(--font-size-xs)',
-                      fontWeight: 'bold',
-                      cursor: 'pointer',
-                    }}
-                  >
-                    📩 Buyer: {s.buyerName} ({s.status})
-                  </button>
-                ))}
+            <section aria-label="Seller Inquiries and Offers" style={{ maxWidth: '52rem', margin: '0 auto' }}>
+              <div style={{ marginBottom: 'var(--space-4)' }}>
+                <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 'bold', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-2)' }}>
+                  Vendor Inquiries &amp; Active Negotiations (All States):
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+                  {DEMO_CHAT_SESSIONS.map(s => {
+                    const statusEmoji = {
+                      active: '🟢 Pending Response',
+                      agreed: '🤝 Deal Agreed',
+                      rejected: '❌ Declined',
+                      expired: '⏳ Expired (24h)',
+                      withdrawn: '↩️ Withdrawn',
+                    }[s.status] || s.status
+
+                    const isSelected = selectedSession?.id === s.id
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setSelectedSession(s)}
+                        style={{
+                          padding: 'var(--space-2) var(--space-3)',
+                          borderRadius: 'var(--radius-lg)',
+                          border: isSelected ? '1.5px solid var(--color-primary)' : '1px solid var(--color-border)',
+                          background: isSelected ? 'var(--color-primary-tint)' : 'var(--color-surface)',
+                          color: isSelected ? 'var(--color-primary)' : 'var(--color-text-secondary)',
+                          fontSize: 'var(--font-size-xs)',
+                          fontWeight: isSelected ? 'bold' : 'normal',
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          transition: 'all var(--transition-fast)',
+                        }}
+                      >
+                        <span>Buyer: {s.buyerName}</span>
+                        <span style={{ fontSize: '10px', opacity: 0.85, padding: '1px 6px', background: 'var(--color-bg)', borderRadius: 'var(--radius-full)' }}>
+                          {statusEmoji}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
               <BargainingChat
                 session={selectedSession}
