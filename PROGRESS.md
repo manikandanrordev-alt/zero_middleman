@@ -6,47 +6,45 @@ blockers, and next approved step. Updated after each verified step.
 
 --------------------------------------------------------------------------------
 Milestone 1 — Foundation, Design System, and Reusable UI
-  Step 1 — Foundation + Design System tokens + Tooling & Scaffold
+  Step 2 — Shared layouts and navigation components
 
   Status: COMPLETED (Verified)
 
   Completed (verified):
-    - .gitignore updated: excludes .env*, node_modules/, build artifacts (dist/), logs, coverage; retains .env.example.
-    - package.json configured with exact scripts: dev, build, preview, lint, lint:fix, format, test, test:watch, audit:security.
-    - tokens.css fixed: all spacing, radius, shadow, typography, z-index tokens placed inside valid :root block; accent text tints and AA-safe contrast defined for both light and dark themes.
-    - base.css cleaned: removed restrictive user-select: none from html; responsive reset, skip-link, focus-visible outlines, and reduced-motion media queries verified.
-    - Directory structure established: src/components/, src/pages/, src/layouts/, src/fixtures/, src/hooks/, src/utils/, src/i18n/, src/styles/, .github/workflows/.
-    - vite.config.js & vitest.config.js configured with React and jsdom environment.
-    - index.html moved to project root with theme-flash-prevention inline script and proper meta tags.
-    - Tooling installed and verified: ESLint (flat config eslint.config.js with react, react-hooks, jsx-a11y, prettier), Prettier (.prettierrc).
-    - i18n scaffolding: react-i18next initialized with en.json locale dictionary covering core app keys.
-    - CI pipeline defined in .github/workflows/ci.yml running lint, test, build, audit.
-    - Smoke test created at src/__tests__/foundation.test.js.
-    - Minimal App.jsx rendered and tested with interactive theme toggle respecting system preference and localStorage.
+    - Removed all premature backend prototype files created previously (server.js, db.js, src/models, src/middleware, src/routes) so that workspace matches current milestone scope strictly.
+    - SkipLink.jsx: semantic accessible skip-to-content mechanism with focus-visible styling targeting main landmark.
+    - StorefrontHeader.jsx + StorefrontHeader.css: accessible banner with Zero brand, semantic search input, accessible theme toggle button, and auth placeholder triggers.
+    - BuyerNav.jsx + BuyerNav.css: buyer navigation bar with active state indicator and explicit demo indicator on negotiation chat tab ("Demo / M3").
+    - SellerSidebar.jsx + SellerSidebar.css: seller portal navigation covering Overview, Products, Shop Profile, Chats, and Analytics with active tab indicators and sample layout badge.
+    - Footer.jsx + Footer.css: public sector compliant footer with placeholders for DPDP Act 2023 Privacy Notice, Terms of Use, and Grievance Redressal mechanism, along with demo disclaimer note.
+    - StorefrontLayout.jsx & SellerLayout.jsx: reusable layout wrappers providing semantic landmark structure (<header>, <nav>, <main>, <aside>, <footer>) across roles.
+    - App.jsx: role switcher allowing live inspection of both Buyer Storefront and Seller Portal layouts with responsive theme toggle and tab navigation.
+    - Layout test suite at src/__tests__/layouts.test.jsx covering semantic landmarks, accessibility roles, theme toggle callbacks, navigation links, and layout transitions.
 
   Not executed (separate from passed):
-    - Component specs M1-S2 through M1-S7 (Storefront header, listings, auth UI, seller dashboard, bargaining chat, shop detail) — scheduled for subsequent steps.
-    - Backend execution / Mongo replica connection — strictly out of scope for Milestone 1.
+    - Product listing grid and shop cards (M1-S3).
+    - Authentication forms and six-box OTP component (M1-S4).
+    - Seller KPI cards and Recharts analytics (M1-S5).
+    - Bargaining chat UI with offer cards (M1-S6).
+    - Shop detail page (M1-S7).
 
   Verification (commands run and real results):
-    - npm run lint: PASS (0 errors, 0 warnings).
-    - npm test (vitest run): PASS (1 test file, 2 tests passed).
-    - npm run build (vite build): PASS (dist/ bundle produced without errors in 213ms).
+    - npm run lint: PASS (0 errors, 0 warnings across all components and tests).
+    - npm test: PASS (2 test files, 8 tests passed).
+    - npm run build: PASS (Vite production bundle generated in 155ms).
     - npm run audit:security: PASS (0 vulnerabilities).
 
   Security:
-    - Zero secrets or live API keys committed or logged.
-    - .env excluded by .gitignore; safe placeholders in .env.example only.
-    - No external CDN fonts or scripts loaded.
-    - Accessible focus-visible rings configured for keyboard users.
+    - Zero secrets or live credentials used.
+    - All interactive elements use explicit button types and accessible keyboard controls.
+    - Color tokens respect WCAG 2.2 AA contrast rules in both light and dark themes.
 
   Known issues:
-    - Untracked legacy backend prototype files (server.js, db.js, src/models/*, src/middleware/*) remain present in workspace for reference but are omitted from M1 builds until Milestone 2.
-    - Department confirmation pending for [CONFIRM] compliance items prior to Milestone 2.
+    - External department legal text pending for privacy/grievance policies (retained as clear placeholders).
 
   Documentation and Git:
-    - DECISIONS.md updated with Phase 0 approvals (Decisions A–K).
-    - PROGRESS.md updated with M1-S1 verified completion.
+    - Cleaned workspace of premature milestone files.
+    - PROGRESS.md updated with M1-S2 completion.
 
   Next step:
-    - Milestone 1 Step 2: Shared layouts and components (storefront header, buyer navigation, seller sidebar, skip-link, landmarks, footer with privacy/terms/grievance placeholders).
+    - Milestone 1 Step 3: Listings (product and shop list pages with category/price/distance filters and demo data fixture cards).

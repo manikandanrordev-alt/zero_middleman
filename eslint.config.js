@@ -42,6 +42,7 @@ export default [
         document: 'readonly',
         localStorage: 'readonly',
         console: 'readonly',
+        alert: 'readonly',
       },
     },
     settings: {
