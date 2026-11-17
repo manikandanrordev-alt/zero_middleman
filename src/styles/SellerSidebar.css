@@ -1,19 +1,77 @@
+/* SellerSidebar.css — Responsive Drawer & Collapsible Mobile Sidebar */
+.seller-sidebar-backdrop {
+  display: none;
+}
+
 .seller-sidebar {
   width: 280px;
   background: var(--color-surface);
-  border-right: 1px solid var(--color-border);
+  border-right: 1.5px solid var(--color-border);
   display: flex;
   flex-direction: column;
   padding: var(--space-6) 0;
   flex-shrink: 0;
-  transition: all var(--transition-normal);
+  transition: transform var(--transition-normal), background-color var(--transition-normal);
+  z-index: var(--z-index-sticky);
+}
+
+/* Mobile: Off-canvas Drawer with Backdrop */
+@media (max-width: 899px) {
+  .seller-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 6, 12, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: calc(var(--z-index-header) + 50);
+    animation: fadeIn 0.2s ease;
+  }
+
+  .seller-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(300px, 85vw);
+    height: 100vh;
+    z-index: calc(var(--z-index-header) + 60);
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-xl);
+    overflow-y: auto;
+  }
+
+  .seller-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Mobile Close Button in Drawer */
+.seller-sidebar-mobile-close {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4) var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .seller-sidebar-mobile-close {
+    display: none;
+  }
 }
 
 .seller-sidebar-card {
   margin: 0 var(--space-4) var(--space-4) var(--space-4);
   padding: var(--space-4);
   background: var(--color-surface-elevated);
-  border: 1px solid var(--color-border);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-xs);
 }
@@ -101,7 +159,7 @@
 .seller-quota-card {
   padding: var(--space-3-5);
   background: var(--color-surface-elevated);
-  border: 1px solid var(--color-border);
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-lg);
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
