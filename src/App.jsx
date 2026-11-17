@@ -10,6 +10,7 @@ import SellerLayout from './layouts/SellerLayout'
 import ProductCard from './components/ProductCard'
 import ShopCard from './components/ShopCard'
 import AuthModal from './components/AuthModal'
+import './styles/FilterBar.css'
 import { DEMO_PRODUCTS, DEMO_SHOPS } from './fixtures/marketplace'
 
 function useTheme() {
@@ -199,40 +200,15 @@ export default function App() {
           </section>
 
           {/* Filter Bar */}
-          <section
-            aria-label="Marketplace Filters"
-            style={{
-              background: 'var(--color-surface)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 'var(--radius-xl)',
-              padding: 'var(--space-4) var(--space-6)',
-              marginBottom: 'var(--space-8)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 'var(--space-4)',
-              boxShadow: 'var(--shadow-xs)',
-            }}
-          >
+          <section aria-label="Marketplace Filters" className="filter-container">
             {/* Category Pills */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+            <div className="category-pills-scroll-wrapper">
               {categories.map(cat => (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setCategoryFilter(cat.id)}
-                  style={{
-                    padding: 'var(--space-1-5) var(--space-3-5)',
-                    borderRadius: 'var(--radius-full)',
-                    fontSize: 'var(--font-size-xs)',
-                    fontWeight: categoryFilter === cat.id ? '600' : '500',
-                    background: categoryFilter === cat.id ? 'var(--color-primary)' : 'var(--color-bg-subtle)',
-                    color: categoryFilter === cat.id ? '#ffffff' : 'var(--color-text-secondary)',
-                    border: '1px solid var(--color-border)',
-                    transition: 'all var(--transition-fast)',
-                    cursor: 'pointer',
-                  }}
+                  className={`category-pill-btn ${categoryFilter === cat.id ? 'active' : ''}`}
                 >
                   {cat.label}
                 </button>
@@ -240,12 +216,9 @@ export default function App() {
             </div>
 
             {/* Distance Slider Control */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-              <label
-                htmlFor="distance-slider"
-                style={{ fontSize: 'var(--font-size-xs)', fontWeight: '600', color: 'var(--color-text-secondary)' }}
-              >
-                Radius: <span style={{ color: 'var(--color-primary)' }}>{maxDistance} km</span>
+            <div className="radius-control-box">
+              <label htmlFor="distance-slider" className="radius-label">
+                Radius: <span className="radius-value-highlight">{maxDistance} km</span>
               </label>
               <input
                 id="distance-slider"
@@ -254,7 +227,7 @@ export default function App() {
                 max="30"
                 value={maxDistance}
                 onChange={e => setMaxDistance(Number(e.target.value))}
-                style={{ cursor: 'pointer', accentColor: 'var(--color-primary)' }}
+                className="radius-range-slider"
               />
             </div>
           </section>
