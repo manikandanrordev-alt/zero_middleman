@@ -3,7 +3,7 @@
  */
 import '../styles/ShopCard.css'
 
-export default function ShopCard({ shop }) {
+export default function ShopCard({ shop, onViewShop }) {
   const { name, category, district, state, distanceKm, rating, dealsCount, badge, banner, description } = shop
 
   return (
@@ -30,6 +30,33 @@ export default function ShopCard({ shop }) {
           <span>⭐ {rating} (Verified rating)</span>
           <span>🤝 {dealsCount} settled deals</span>
         </div>
+
+        {onViewShop && (
+          <button
+            type="button"
+            className="btn-view-shop"
+            onClick={() => onViewShop(shop)}
+            style={{
+              marginTop: 'var(--space-3)',
+              padding: 'var(--space-2) var(--space-4)',
+              background: 'var(--color-surface-elevated)',
+              border: '1.5px solid var(--color-border)',
+              borderRadius: 'var(--radius-full)',
+              color: 'var(--color-primary)',
+              fontWeight: 'var(--font-weight-bold)',
+              fontSize: 'var(--font-size-xs)',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              transition: 'all var(--transition-fast)',
+              width: '100%',
+            }}
+          >
+            Explore Store Catalog &amp; Bio →
+          </button>
+        )}
       </div>
     </article>
   )

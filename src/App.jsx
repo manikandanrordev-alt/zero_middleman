@@ -9,6 +9,7 @@ import StorefrontLayout from './layouts/StorefrontLayout'
 import SellerLayout from './layouts/SellerLayout'
 import ProductCard from './components/ProductCard'
 import ShopCard from './components/ShopCard'
+import ShopDetail from './components/ShopDetail'
 import AuthModal from './components/AuthModal'
 import SellerDashboard from './components/SellerDashboard'
 import BargainingChat from './components/BargainingChat'
@@ -50,6 +51,7 @@ export default function App() {
   const [categoryFilter, setCategoryFilter] = useState('all')
   const [maxDistance, setMaxDistance] = useState(15) // km
   const [selectedSession, setSelectedSession] = useState(DEMO_CHAT_SESSIONS[0])
+  const [selectedShop, setSelectedShop] = useState(null)
 
   // Auth Modal State
   const [authModalState, setAuthModalState] = useState({ isOpen: false, mode: 'login', role: 'buyer' })
@@ -246,8 +248,56 @@ export default function App() {
             </div>
           </section>
 
-          {/* Content Switching between Products, Shops, or Chat tab */}
-          {activeTab === 'browse' && (
+          {/* Content Switching between Products, Shops, ShopDetail, or Chat tab */}
+          {selectedShop ? (
+            <ShopDetail
+              shop={selectedShop}
+              products={DEMO_PRODUCTS}
+              onBack={() => setSelectedShop(null)}
+              onStartBargain={(product) => {
+                const existing = DEMO_CHAT_SESSIONS.find(s => s.productId === product.id)
+                if (existing) {
+                  setSelectedSession(existing)
+                } else {
+                  setSelectedSession({
+                    id: `session-${Date.now()}`,
+                    productId: product.id,
+                    productName: product.name,
+                    productImage: product.image,
+                    unit: product.unit,
+                    basePricePaise: product.basePricePaise,
+                    minOrderQty: product.minOrderQty,
+                    stock: product.stock,
+                    shopId: product.shopId,
+                    shopName: product.shopName,
+                    buyerName: 'Selvam R.',
+                    sellerName: product.shopName,
+                    status: 'active',
+                    lastMessageAt: 'Just now',
+                    counterRoundCount: 0,
+                    messages: [
+                      {
+                        id: `msg-start-${Date.now()}`,
+                        senderRole: 'system',
+                        type: 'system',
+                        content: `Negotiation session started for ${product.name}. Propose a fair offer per unit.`,
+                        timestamp: 'Just now',
+                      },
+                    ],
+                    aiSuggestion: {
+                      suggestedUnitPricePaise: Math.round(product.basePricePaise * 0.88),
+                      rangeMinPaise: Math.round(product.basePricePaise * 0.82),
+                      rangeMaxPaise: Math.round(product.basePricePaise * 0.92),
+                      basis: `Based on regional retail price trends and MOQ of ${product.minOrderQty} ${product.unit}.`,
+                      disclaimer: 'Illustrative AI advisory estimate — non-binding.',
+                    },
+                  })
+                }
+                setSelectedShop(null)
+                setActiveTab('chats')
+              }}
+            />
+          ) : activeTab === 'browse' ? (
             <section aria-label="Available Product Listings">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--space-4)' }}>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)', margin: 0 }}>
@@ -346,9 +396,7 @@ export default function App() {
                 </div>
               )}
             </section>
-          )}
-
-          {activeTab === 'shops' && (
+          ) : activeTab === 'shops' ? (
             <section aria-label="Verified Local Stores">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 'var(--space-4)' }}>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--font-size-2xl)', margin: 0 }}>
@@ -367,13 +415,15 @@ export default function App() {
                 }}
               >
                 {filteredShops.map(shop => (
-                  <ShopCard key={shop.id} shop={shop} />
+                  <ShopCard
+                    key={shop.id}
+                    shop={shop}
+                    onViewShop={(s) => setSelectedShop(s)}
+                  />
                 ))}
               </div>
             </section>
-          )}
-
-          {activeTab === 'chats' && (
+          ) : activeTab === 'chats' ? (
             <section aria-label="Live Bargaining Chat" style={{ maxWidth: '52rem', margin: '0 auto' }}>
               <div style={{ marginBottom: 'var(--space-4)' }}>
                 <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 'bold', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-2)' }}>
@@ -425,7 +475,7 @@ export default function App() {
                 onBack={() => setActiveTab('browse')}
               />
             </section>
-          )}
+          ) : null}
         </StorefrontLayout>
       ) : (
         <SellerLayout
