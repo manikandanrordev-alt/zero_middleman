@@ -13,6 +13,7 @@ const sessionRoutes = require('./routes/sessionRoutes');
 const offerRoutes = require('./routes/offerRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const aiRoutes = require('./routes/aiRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 /**
  * Recursively strips MongoDB query operators ($-prefixed keys and dotted keys)
@@ -63,6 +64,7 @@ function createApp(options = {}) {
   app.use('/api/offers', offerRoutes);
   app.use('/api/dashboard', dashboardRoutes);
   app.use('/api/ai', aiRoutes);
+  app.use('/api/admin', adminRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

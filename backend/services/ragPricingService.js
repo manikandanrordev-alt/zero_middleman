@@ -18,7 +18,7 @@ const MANDI_REFERENCE_CORPUS = {
  * 2. Augmentation: Computes grounded statistics & bulk quantity norms.
  * 3. Generation: Produces role-aware advisory output with deterministic guardrails.
  */
-async function suggestPrice(user, { productId, quantity }) {
+async function suggestPrice(user, { productId, quantity, lang = 'en', buyerOfferPaise = null }) {
   const isSeller = user.role === 'seller';
   const query = Product.findOne({ _id: productId, isActive: true });
   if (isSeller) {
@@ -76,15 +76,26 @@ async function suggestPrice(user, { productId, quantity }) {
   }
 
   // Seller-only floor guardrail (NEVER exposed to buyers)
+  let recommendedCounterPaise = null;
   if (isSeller && String(product.sellerId) === String(user._id) && product.floorPricePaise) {
     rangeMinPaise = Math.max(rangeMinPaise, product.floorPricePaise);
     suggestedUnitPricePaise = Math.max(suggestedUnitPricePaise, product.floorPricePaise);
+    if (buyerOfferPaise && buyerOfferPaise < product.floorPricePaise) {
+      recommendedCounterPaise = Math.max(product.floorPricePaise, suggestedUnitPricePaise);
+    }
     reasoning += ' Adjusted to respect your private floor price.';
   }
 
-  return {
+  if (lang === 'ta') {
+    reasoning = `${product.name}: ${quantity} ${product.unit} அளவிற்கு பரிந்துரைக்கப்பட்ட நியாயமான விலை ₹${(rangeMinPaise / 100).toFixed(0)}–₹${(rangeMaxPaise / 100).toFixed(0)}.`;
+  } else if (lang === 'hi') {
+    reasoning = `${product.name}: ${quantity} ${product.unit} के लिए अनुमानित उचित मूल्य ₹${(rangeMinPaise / 100).toFixed(0)}–₹${(rangeMaxPaise / 100).toFixed(0)} है।`;
+  }
+
+  const response = {
     productId: String(product._id),
     role: user.role,
+    lang,
     suggestedUnitPricePaise,
     rangeMinPaise,
     rangeMaxPaise,
@@ -94,6 +105,12 @@ async function suggestPrice(user, { productId, quantity }) {
     reasoning,
     disclaimer: 'Illustrative AI advisory estimate — non-binding. AI never executes or accepts offers.',
   };
+
+  if (isSeller && recommendedCounterPaise !== null) {
+    response.recommendedCounterPaise = recommendedCounterPaise;
+  }
+
+  return response;
 }
 
 module.exports = {
