@@ -23,7 +23,7 @@
     "helmet": "^9.0.0",
     "joi": "^18.3.2",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.13.6"
+    "mongoose": "^8.9.5"
   },
   "devDependencies": {
     "jest": "^30.5.2",
