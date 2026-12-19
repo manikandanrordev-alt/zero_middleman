@@ -1,3 +1,4 @@
+/* global fetch */
 /**
  * utils/api.js — Lightweight API client for Zero backend.
  * Stores access token in memory only (never localStorage/sessionStorage).
